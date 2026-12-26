@@ -1,0 +1,117 @@
+{
+  "target": "https://an-vex-x402-gateway.moonlightlabs.workers.dev/v1/gateway/infercliff-roofline",
+  "verdict": "RESILIENT",
+  "baseline": {
+    "count": 10,
+    "statuses": {
+      "405": 10
+    },
+    "p50_ms": 839.28,
+    "p95_ms": 2241.11,
+    "p99_ms": 2775.31,
+    "errors": 0
+  },
+  "burst": {
+    "total": 10,
+    "concurrency": 5,
+    "wall_ms": 2878.12,
+    "statuses": {
+      "405": 10
+    },
+    "p50_ms": 1362.68,
+    "p95_ms": 1624.42,
+    "errors_5xx_or_conn": 0
+  },
+  "fuzz": [
+    {
+      "name": "malformed_json_post",
+      "method": "POST",
+      "url": "https://an-vex-x402-gateway.moonlightlabs.workers.dev/v1/gateway/infercliff-roofline",
+      "status": 402,
+      "latency_ms": 652.86,
+      "error": null,
+      "body_snippet": "{\n  \"ok\": false,\n  \"error\": \"payment_required\",\n  \"reason\": \"missing_or_oversized_x_payment\",\n  \"x402\": {\n    \"scheme\": \"x402-v1\",\n    \"network\": \"base\",\n    \"c"
+    },
+    {
+      "name": "empty_body_post",
+      "method": "POST",
+      "url": "https://an-vex-x402-gateway.moonlightlabs.workers.dev/v1/gateway/infercliff-roofline",
+      "status": 402,
+      "latency_ms": 915.62,
+      "error": null,
+      "body_snippet": "{\n  \"ok\": false,\n  \"error\": \"payment_required\",\n  \"reason\": \"missing_or_oversized_x_payment\",\n  \"x402\": {\n    \"scheme\": \"x402-v1\",\n    \"network\": \"base\",\n    \"c"
+    },
+    {
+      "name": "oversized_json_256kb",
+      "method": "POST",
+      "url": "https://an-vex-x402-gateway.moonlightlabs.workers.dev/v1/gateway/infercliff-roofline",
+      "status": 402,
+      "latency_ms": 1546.21,
+      "error": null,
+      "body_snippet": "{\n  \"ok\": false,\n  \"error\": \"payment_required\",\n  \"reason\": \"missing_or_oversized_x_payment\",\n  \"x402\": {\n    \"scheme\": \"x402-v1\",\n    \"network\": \"base\",\n    \"c"
+    },
+    {
+      "name": "wrong_content_type",
+      "method": "POST",
+      "url": "https://an-vex-x402-gateway.moonlightlabs.workers.dev/v1/gateway/infercliff-roofline",
+      "status": 402,
+      "latency_ms": 734.54,
+      "error": null,
+      "body_snippet": "{\n  \"ok\": false,\n  \"error\": \"payment_required\",\n  \"reason\": \"missing_or_oversized_x_payment\",\n  \"x402\": {\n    \"scheme\": \"x402-v1\",\n    \"network\": \"base\",\n    \"c"
+    },
+    {
+      "name": "type_confusion_query",
+      "method": "GET",
+      "url": "https://an-vex-x402-gateway.moonlightlabs.workers.dev/v1/gateway/infercliff-roofline?limit=-999999&offset=NaN&q=%00%ff%fe",
+      "status": 405,
+      "latency_ms": 752.06,
+      "error": null,
+      "body_snippet": "{\n  \"ok\": false,\n  \"error\": \"method_not_allowed\",\n  \"allowed\": [\n    \"POST\"\n  ]\n}"
+    },
+    {
+      "name": "long_url_4kb",
+      "method": "GET",
+      "url": "https://an-vex-x402-gateway.moonlightlabs.workers.dev/v1/gateway/infercliff-roofline?q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "status": 405,
+      "latency_ms": 635.42,
+      "error": null,
+      "body_snippet": "{\n  \"ok\": false,\n  \"error\": \"method_not_allowed\",\n  \"allowed\": [\n    \"POST\"\n  ]\n}"
+    },
+    {
+      "name": "unsupported_method_delete",
+      "method": "DELETE",
+      "url": "https://an-vex-x402-gateway.moonlightlabs.workers.dev/v1/gateway/infercliff-roofline",
+      "status": 405,
+      "latency_ms": 749.99,
+      "error": null,
+      "body_snippet": "{\n  \"ok\": false,\n  \"error\": \"method_not_allowed\",\n  \"allowed\": [\n    \"POST\"\n  ]\n}"
+    },
+    {
+      "name": "unsupported_method_put",
+      "method": "PUT",
+      "url": "https://an-vex-x402-gateway.moonlightlabs.workers.dev/v1/gateway/infercliff-roofline",
+      "status": 405,
+      "latency_ms": 807.6,
+      "error": null,
+      "body_snippet": "{\n  \"ok\": false,\n  \"error\": \"method_not_allowed\",\n  \"allowed\": [\n    \"POST\"\n  ]\n}"
+    },
+    {
+      "name": "forged_x_payment_128hex",
+      "method": "POST",
+      "url": "https://an-vex-x402-gateway.moonlightlabs.workers.dev/v1/gateway/infercliff-roofline",
+      "status": 402,
+      "latency_ms": 716.75,
+      "error": null,
+      "body_snippet": "{\n  \"ok\": false,\n  \"error\": \"payment_required\",\n  \"reason\": \"invalid_base64_or_json_x_payment\",\n  \"x402\": {\n    \"scheme\": \"x402-v1\",\n    \"network\": \"base\",\n    "
+    },
+    {
+      "name": "forged_bearer_auth",
+      "method": "POST",
+      "url": "https://an-vex-x402-gateway.moonlightlabs.workers.dev/v1/gateway/infercliff-roofline",
+      "status": 402,
+      "latency_ms": 674.87,
+      "error": null,
+      "body_snippet": "{\n  \"ok\": false,\n  \"error\": \"payment_required\",\n  \"reason\": \"missing_or_oversized_x_payment\",\n  \"x402\": {\n    \"scheme\": \"x402-v1\",\n    \"network\": \"base\",\n    \"c"
+    }
+  ]
+}
