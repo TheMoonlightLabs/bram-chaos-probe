@@ -140,6 +140,8 @@ def run_edge_fuzz(base_url: str, timeout: float = 8.0) -> List[Dict[str, Any]]:
         ("long_url_4kb", "GET", f"{base_url}{sep}q=" + ("x" * 4096), None, None),
         ("unsupported_method_delete", "DELETE", base_url, None, None),
         ("unsupported_method_put", "PUT", base_url, {"Content-Type": "application/json"}, b"{}"),
+        ("forged_x_payment_128hex", "POST", base_url, {"Content-Type": "application/json", "X-Payment": "a" * 128}, b"{}"),
+        ("forged_bearer_auth", "POST", base_url, {"Content-Type": "application/json", "Authorization": "Bearer " + ("deadbeef" * 8)}, b"{}"),
     ]
     out = []
     for name, method, url, headers, data in cases:
